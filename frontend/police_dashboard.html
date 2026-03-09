@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Dashboard - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar" style="border-bottom-color: var(--danger);">
+        <a href="police_dashboard.html" class="logo text-gradient" style="background: linear-gradient(135deg, var(--danger), #f59e0b); -webkit-background-clip: text;">SecureFIR | Officer Portal</a>
+        <div class="flex items-center gap-4">
+            <span id="officerName" class="text-muted"></span>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1200px;">
+        <h2>FIR Management</h2>
+        <p class="text-muted mb-4">View and process submitted First Information Reports.</p>
+        
+        <div id="policeError" class="error-message mb-4"></div>
+        <div id="policeLoader" class="loader" style="margin: 2rem auto; display: block;"></div>
+        
+        <div class="glass-card table-container" id="tableContainer" style="display: none; border-top: 3px solid var(--danger);">
+            <table id="policeTable">
+                <thead>
+                    <tr>
+                        <th>FIR ID</th>
+                        <th>Date Submitted</th>
+                        <th>Incident Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="policeBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/police.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkAuthAndRedirect();
+            try {
+                const user = await api.getCurrentUser();
+                if(user.role !== 'POLICE' && user.role !== 'ADMIN') window.location.href = '/login.html';
+                document.getElementById('officerName').textContent = `Officer: ${user.name} (${user.badge_number})`;
+            } catch (err) { }
+        });
+    </script>
+</body>
+</html>

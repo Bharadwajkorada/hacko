@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Submit FIR - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo text-gradient">SecureFIR</a>
+        <div class="flex items-center gap-4">
+            <span class="badge badge-draft">Draft Mode</span>
+            <button id="btnCancel" class="btn btn-secondary">Discard</button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="glass-card">
+            <h2>Review Your FIR</h2>
+            <p class="text-muted mb-4">The AI has generated a formal legal narrative based on your inputs. Please review, edit if necessary, and submit.</p>
+            
+            <form id="firEditForm">
+                
+                <div class="flex gap-4 mb-2">
+                    <div style="flex:1;">
+                        <span class="text-muted" style="font-size: 0.9rem;">Incident Type</span>
+                        <div id="displayType" style="margin-top: 0.5rem; font-weight: 500;"></div>
+                    </div>
+                    <div style="flex:1;">
+                        <span class="text-muted" style="font-size: 0.9rem;">Date/Time</span>
+                        <div id="displayTime" style="margin-top: 0.5rem; font-weight: 500;"></div>
+                    </div>
+                    <div style="flex:1;">
+                        <span class="text-muted" style="font-size: 0.9rem;">Location</span>
+                        <div id="displayLoc" style="margin-top: 0.5rem; font-weight: 500;"></div>
+                    </div>
+                </div>
+
+                <hr style="border:0; border-top:1px solid var(--card-border); margin: 1.5rem 0;">
+
+                <div class="form-group">
+                    <label class="form-label" style="color: var(--primary-color); font-weight:bold;">Formal Narrative (Editable)</label>
+                    <textarea id="editNarrative" class="form-control" style="font-family: monospace; font-size: 0.95rem; min-height: 250px;" required></textarea>
+                </div>
+
+                <div class="flex gap-4 mb-4">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Suspects Added</label>
+                        <textarea id="editSuspects" class="form-control" style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Witnesses Added</label>
+                        <textarea id="editWitnesses" class="form-control" style="min-height: 80px;"></textarea>
+                    </div>
+                </div>
+
+                <div id="editError" class="error-message mb-4"></div>
+                <div id="editSuccess" class="success-message mb-4"></div>
+
+                <div class="flex justify-between items-center mt-4">
+                    <button type="button" id="btnSaveDraft" class="btn btn-secondary">
+                        <span id="saveText">Save Changes (Stay in Draft)</span>
+                        <div id="saveLoader" class="loader ml-2"></div>
+                    </button>
+                    
+                    <button type="button" id="btnSubmitFinal" class="btn btn-success" style="font-weight: 600; padding-left: 2rem; padding-right: 2rem;">
+                        <span id="submitText">Submit to Police Station</span>
+                        <div id="submitLoader" class="loader ml-2"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for successful submission -->
+    <div id="successModal" class="glass-card hidden" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1000; text-align: center;">
+        <h2 class="text-gradient">FIR Submitted Successfully</h2>
+        <p class="mt-2 text-muted">Your unique FIR ID is:</p>
+        <h3 id="modalFirId" class="mt-2" style="font-family: monospace; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px;"></h3>
+        <p class="mt-2 text-muted">Keep this ID safe to track your FIR status.</p>
+        <button onclick="window.location.href='dashboard.html'" class="btn btn-primary mt-4">Return to Dashboard</button>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/fir.js"></script>
+</body>
+</html>

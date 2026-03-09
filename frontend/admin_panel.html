@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar" style="border-bottom-color: var(--accent-color);">
+        <a href="admin_panel.html" class="logo" style="color:var(--accent-color)">Admin Portal</a>
+        <div class="flex items-center gap-4">
+            <span id="adminName" class="text-muted"></span>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 600px; margin-top: 2rem;">
+        <div class="glass-card" style="border-top: 3px solid var(--accent-color);">
+            <h2 class="text-center mb-4">Register Police Officer</h2>
+            <p class="text-center text-muted mb-4">Create a new organizational account for law enforcement personnel.</p>
+            
+            <form id="adminForm">
+                <div class="form-group mb-2">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="aName" class="form-control" required>
+                </div>
+
+                <div class="flex gap-4 mb-2">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" id="aPhone" class="form-control" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="aEmail" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 mb-2">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Police Station Assigned</label>
+                        <input type="text" id="aStation" class="form-control" required placeholder="E.g., Central Station">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Badge Number (ID)</label>
+                        <input type="text" id="aBadge" class="form-control" required placeholder="E.g., PO-10293">
+                    </div>
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label class="form-label">Temporary Password</label>
+                    <input type="password" id="aPass" class="form-control" required minlength="8">
+                </div>
+
+                <div id="adminError" class="error-message mb-4"></div>
+                <div id="adminSuccess" class="success-message mb-4"></div>
+
+                <button type="submit" class="btn" style="width: 100%; background: var(--accent-color); color: white;">
+                    <span id="adminText">Create Officer Account</span>
+                    <div id="adminLoader" class="loader ml-2"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

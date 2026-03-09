@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureFIR - Home</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="flex-col items-center justify-between" style="justify-content: center; text-align: center;">
+
+    <div class="glass-card" style="max-width: 600px; padding: 4rem;">
+        <h1 class="text-gradient mb-4">SecureFIR</h1>
+        <p class="mb-4 text-muted" style="font-size: 1.2rem;">
+            AI-Powered Incident Reporting and FIR Generation platform keeping citizens safe.
+        </p>
+
+        <div class="flex gap-4" style="justify-content: center;">
+            <a href="login.html" class="btn btn-primary">Sign In</a>
+            <a href="register.html" class="btn btn-secondary">Create Account</a>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Auto-redirect if already logged in
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (api.token) {
+                try {
+                    const user = await api.getCurrentUser();
+                    if (user.role === 'CITIZEN') window.location.href = '/dashboard.html';
+                    if (user.role === 'POLICE') window.location.href = '/police_dashboard.html';
+                    if (user.role === 'ADMIN') window.location.href = '/admin_panel.html';
+                } catch (err) {
+                    api.clearToken();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

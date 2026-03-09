@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Dashboard - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo text-gradient">SecureFIR</a>
+        <div class="flex items-center gap-4">
+            <span id="userName" class="text-muted"></span>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Dashboard</h2>
+        <p class="text-muted mb-4">Select an action to continue</p>
+        
+        <div class="dashboard-grid">
+            <div class="glass-card dashboard-card" onclick="window.location.href='incident.html'">
+                <!-- Icon: Shield/Report -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <h3>Report Incident</h3>
+                <p class="text-muted mt-2">Get AI guidance on immediate steps and check if an FIR is needed based on your situation.</p>
+            </div>
+            
+            <div class="glass-card dashboard-card" onclick="window.location.href='fir_generator.html'">
+                <!-- Icon: Document Plus -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                <h3>Draft New FIR</h3>
+                <p class="text-muted mt-2">Use our AI assistant to draft a formal First Information Report directly.</p>
+            </div>
+
+            <div class="glass-card dashboard-card" onclick="window.location.href='fir_status.html'">
+                <!-- Icon: Search -->
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <h3>Track FIR Status</h3>
+                <p class="text-muted mt-2">View the status and history of your previously submitted FIRs.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkAuthAndRedirect();
+            try {
+                const user = await api.getCurrentUser();
+                document.getElementById('userName').textContent = `Welcome, ${user.name}`;
+            } catch (err) { }
+        });
+    </script>
+</body>
+</html>

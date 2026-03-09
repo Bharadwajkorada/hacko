@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track FIR Status - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo text-gradient">SecureFIR</a>
+        <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <h2>My Submitted FIRs</h2>
+        <p class="text-muted mb-4">Track the current status of your reports.</p>
+        
+        <div id="statusError" class="error-message mb-4"></div>
+        <div id="statusLoader" class="loader" style="margin: 2rem auto; display: block;"></div>
+        
+        <div class="table-container glass-card" id="tableContainer" style="display: none;">
+            <table id="firsTable">
+                <thead>
+                    <tr>
+                        <th>FIR ID</th>
+                        <th>Incident Date</th>
+                        <th>Type</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="firsBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="noFirsMsg" class="glass-card text-center hidden mt-4">
+            <h3 class="text-muted">No FIRs found.</h3>
+            <p class="mt-2"><a href="fir_generator.html" style="color: var(--primary-color);">Draft a new one here.</a></p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/fir.js"></script>
+</body>
+</html>

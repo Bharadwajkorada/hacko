@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate FIR - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo text-gradient">SecureFIR</a>
+        <a href="dashboard.html" class="btn btn-secondary">Cancel</a>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="glass-card">
+            <h2>FIR Data Collection</h2>
+            <p class="text-muted mb-4">Provide accurate details to help our AI generate a formal legal narrative.</p>
+            
+            <form id="firGenerateForm">
+                <div class="flex gap-4 mb-2">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Incident Type</label>
+                        <input type="text" id="incidentType" class="form-control" placeholder="e.g. Theft, Assault" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Date and Time of Incident</label>
+                        <input type="datetime-local" id="incidentTime" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group mb-2">
+                    <label class="form-label">Location</label>
+                    <input type="text" id="location" class="form-control" required placeholder="Full street address or landmark">
+                </div>
+
+                <div class="form-group mb-2">
+                    <label class="form-label">Detailed Description</label>
+                    <textarea id="description" class="form-control" required placeholder="Please describe exactly what happened..."></textarea>
+                </div>
+
+                <div class="flex gap-4 mb-4">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Suspect Details (Optional)</label>
+                        <textarea id="suspectDetails" class="form-control" style="min-height: 80px;" placeholder="Name, appearance, clothing..."></textarea>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label">Witness Details (Optional)</label>
+                        <textarea id="witnessDetails" class="form-control" style="min-height: 80px;" placeholder="Names, contact info..."></textarea>
+                    </div>
+                </div>
+
+                <div id="firError" class="error-message mb-4"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <span id="generateText">Generate Formal FIR Narrative</span>
+                    <div id="generateLoader" class="loader ml-2"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/fir.js"></script>
+    <script>
+        // Auto-fill from Incident Analyzer if exists
+        document.addEventListener('DOMContentLoaded', () => {
+             const desc = localStorage.getItem('draft_incident_description');
+             const type = localStorage.getItem('draft_incident_type');
+             if (desc) document.getElementById('description').value = desc;
+             if (type) document.getElementById('incidentType').value = type;
+        });
+    </script>
+</body>
+</html>

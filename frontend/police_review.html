@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review FIR - Officer Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar" style="border-bottom-color: var(--danger);">
+        <a href="police_dashboard.html" class="logo" style="color:var(--danger)">Officer Portal</a>
+        <a href="police_dashboard.html" class="btn btn-secondary">Back to List</a>
+    </nav>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="glass-card" style="border-top: 3px solid var(--danger);">
+            <div class="flex justify-between items-center mb-4">
+                <h2>Review FIR</h2>
+                <span id="currentStatus" class="badge">Loading...</span>
+            </div>
+            
+            <div id="reviewError" class="error-message mb-4"></div>
+            <div id="reviewSuccess" class="success-message mb-4"></div>
+
+            <div class="flex gap-4 mb-2">
+                <div style="flex:1;">
+                    <span class="text-muted" style="font-size: 0.9rem;">FIR ID</span>
+                    <div id="rFirId" style="margin-top: 0.5rem; font-family: monospace; font-size: 0.85rem;"></div>
+                </div>
+                <div style="flex:1;">
+                    <span class="text-muted" style="font-size: 0.9rem;">Incident Type</span>
+                    <div id="rType" style="margin-top: 0.5rem; font-weight: 500;"></div>
+                </div>
+                <div style="flex:1;">
+                    <span class="text-muted" style="font-size: 0.9rem;">Location & Time</span>
+                    <div id="rLocTime" style="margin-top: 0.5rem; font-weight: 500;"></div>
+                </div>
+            </div>
+
+            <hr style="border:0; border-top:1px solid var(--card-border); margin: 1.5rem 0;">
+
+            <div class="form-group mb-4">
+                <label class="form-label" style="color: var(--text-main);">Original Citizen Description</label>
+                <div id="rOriginalDesc" class="form-control" style="background: rgba(0,0,0,0.3); min-height:80px"></div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="form-label" style="color: var(--primary-color);">Formal Narrative (Verified by AI & Citizen)</label>
+                <textarea id="rNarrative" class="form-control" style="min-height: 200px; font-family: monospace; font-size: 0.95rem;"></textarea>
+                <p class="text-muted mt-1" style="font-size: 0.8rem;">Officers may revise the narrative if necessary before approval.</p>
+            </div>
+
+            <div class="flex gap-4 mb-4">
+                <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Suspects</label>
+                    <textarea id="rSuspects" class="form-control" style="min-height: 80px;"></textarea>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Witnesses</label>
+                    <textarea id="rWitnesses" class="form-control" style="min-height: 80px;"></textarea>
+                </div>
+            </div>
+
+            <div class="flex gap-4 mt-4 items-center justify-between" style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px;">
+                <div class="flex gap-2">
+                    <button id="btnSaveUpdate" class="btn btn-secondary">Save Text Edits</button>
+                    <div id="updateLoader" class="loader ml-2"></div>
+                </div>
+                
+                <div class="flex gap-2">
+                    <button class="btn btn-danger btn-status" data-status="REJECTED">Reject FIR</button>
+                    <button class="btn btn-secondary btn-status" style="border-color: #fcd34d; color: #fcd34d;" data-status="MORE_INFO_REQUIRED">Request Info</button>
+                    <button class="btn btn-secondary btn-status" style="border-color: #93c5fd; color: #93c5fd;" data-status="UNDER_REVIEW">Mark Under Review</button>
+                    <button class="btn btn-success btn-status" data-status="APPROVED">Approve FIR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/police.js"></script>
+</body>
+</html>

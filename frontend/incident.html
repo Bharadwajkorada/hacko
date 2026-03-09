@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incident Reporting - FIR Portal</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo text-gradient">SecureFIR</a>
+        <a href="dashboard.html" class="btn btn-secondary">Back to Dashboard</a>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <div class="glass-card">
+            <h2>Incident Analyzer</h2>
+            <p class="text-muted mb-4">Describe what happened entirely in your own words. Our AI will analyze the event, give you immediate required steps, and advise if an FIR should be filed.</p>
+            
+            <form id="incidentForm">
+                <div class="form-group">
+                    <label class="form-label">Incident Description</label>
+                    <textarea id="description" class="form-control" required placeholder="E.g., My bike was stolen from the parking lot last night..."></textarea>
+                </div>
+                
+                <div id="incidentError" class="error-message mb-4"></div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span id="analyzeText">Analyze Incident</span>
+                    <div id="analyzeLoader" class="loader ml-2"></div>
+                </button>
+            </form>
+        </div>
+
+        <div id="resultCard" class="glass-card mt-4 hidden">
+            <h3 class="mb-4">AI Guidance</h3>
+            
+            <div class="mb-4">
+                <span class="text-muted">Classification: </span>
+                <strong id="resType" class="text-gradient" style="font-size: 1.1rem;"></strong>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="mb-2">Immediate Safety Steps</h4>
+                <ul class="text-muted" id="resSteps" style="list-style-position: inside; padding-left: 0.5rem; line-height: 1.8;"></ul>
+            </div>
+
+            <div class="mb-4">
+                <h4 class="mb-2">Safety Guidance</h4>
+                <p id="resGuidance" class="text-muted"></p>
+            </div>
+
+            <div class="glass-card mt-4" style="background: rgba(34, 197, 94, 0.1); border-color: var(--success); text-align: center;">
+                <h3 id="resFirNeeded"></h3>
+                <a href="fir_generator.html" id="btnDraftFir" class="btn btn-success mt-4 hidden">Draft an FIR Now</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/incident.js"></script>
+</body>
+</html>
